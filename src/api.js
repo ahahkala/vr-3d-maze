@@ -2,8 +2,11 @@
 // it falls back to boards built from this device's own runs, flagged with `offline: true`.
 
 const BASE = (import.meta.env.VITE_API_BASE ?? '').replace(/\/$/, '');
+// Static builds (e.g. GitHub Pages) without an API: skip the network and use local boards.
+const OFFLINE_BUILD = !!import.meta.env.VITE_OFFLINE && !import.meta.env.VITE_API_BASE;
 
 async function request(path, options = {}) {
+  if (OFFLINE_BUILD) throw new Error('offline build');
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 5000);
   try {
@@ -20,8 +23,9 @@ async function request(path, options = {}) {
   }
 }
 
-// A 4xx/422 is a real answer from the server; only network failures should switch to offline.
-const isNetworkError = (err) => !err.status || err.status >= 500;
+// A 4xx/422 is a real answer from the server; network failures, a missing API (404 from a
+// static host) and server errors switch to offline.
+const isNetworkError = (err) => !err.status || err.status === 404 || err.status >= 500;
 
 export class Api {
   constructor(profile) {

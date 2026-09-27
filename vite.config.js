@@ -6,6 +6,8 @@ import basicSsl from '@vitejs/plugin-basic-ssl';
 const useHttps = !process.env.HTTP;
 
 export default defineConfig({
+  // GitHub Pages serves the project under /<repo>/; the deploy workflow sets BASE_PATH.
+  base: process.env.BASE_PATH || '/',
   plugins: useHttps ? [basicSsl()] : [],
   server: {
     host: true,

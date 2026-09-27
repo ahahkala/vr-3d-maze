@@ -74,6 +74,16 @@ src/environment.js  Baked nebula backdrop, dust, floor halo, lights (hidden in A
 
 ## Deploying
 
+### GitHub Pages (static, no server)
+
+`.github/workflows/pages.yml` runs the tests, builds, and publishes to GitHub Pages on every push to `main`. It is published at `https://<user>.github.io/<repo>/`. Pages serves HTTPS, so the Quest can enter VR/AR there directly.
+
+- One-time setup: go to repository **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
+- Pages has no server, so this build keeps leaderboards on each player's device (`VITE_OFFLINE=1`).
+- For shared leaderboards, host the Node server below somewhere with HTTPS. Then set a repository variable `VITE_API_BASE` (**Settings → Secrets and variables → Actions → Variables**) to its URL and re-run the workflow.
+
+### Full server (shared leaderboards)
+
 ```bash
 npm run build
 PORT=8787 DATA_DIR=/var/lib/lumen npm start
