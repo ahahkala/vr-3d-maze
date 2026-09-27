@@ -1,0 +1,19 @@
+import { defineConfig } from 'vite';
+import basicSsl from '@vitejs/plugin-basic-ssl';
+
+// WebXR needs a secure context. On the Quest, open https://<your-pc-ip>:5173 and accept the
+// self-signed certificate once. Set HTTP=1 to serve plain http (e.g. when using `adb reverse`).
+const useHttps = !process.env.HTTP;
+
+export default defineConfig({
+  plugins: useHttps ? [basicSsl()] : [],
+  server: {
+    host: true,
+    proxy: { '/api': 'http://localhost:8787' },
+  },
+  preview: {
+    host: true,
+    proxy: { '/api': 'http://localhost:8787' },
+  },
+  build: { target: 'es2022', chunkSizeWarningLimit: 1200 },
+});
