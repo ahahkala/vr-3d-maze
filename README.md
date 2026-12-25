@@ -74,6 +74,10 @@ src/environment.js  Baked nebula backdrop, dust, floor halo, lights (hidden in A
 
 ## Deploying
 
+### Cloudflare (static, no server)
+
+`npm run deploy` runs the tests, builds with leaderboards kept on each player's device, and publishes to <https://lumen.ahahkala.com>. Settings are in `wrangler.jsonc`.
+
 ### GitHub Pages (static, no server)
 
 `.github/workflows/pages.yml` runs the tests, builds, and publishes to GitHub Pages on every push to `main`. It is published at `https://<user>.github.io/<repo>/`. Pages serves HTTPS, so the Quest can enter VR/AR there directly.

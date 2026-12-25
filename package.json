@@ -9,6 +9,8 @@
     "dev:web": "vite",
     "dev:api": "node --watch server/server.js",
     "build": "vite build",
+    "build:static": "vite build --mode static",
+    "deploy": "npm test && npm run build:static && npx wrangler@4 deploy",
     "start": "node server/server.js",
     "test": "node scripts/selftest.mjs"
   },

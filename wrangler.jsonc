@@ -1,0 +1,7 @@
+{
+	// Static build on Cloudflare: npm run deploy. No Worker code, so leaderboards stay on each player's device.
+	"name": "lumen-maze",
+	"compatibility_date": "2026-09-01",
+	"assets": { "directory": "./dist" },
+	"routes": [{ "pattern": "lumen.ahahkala.com", "custom_domain": true }]
+}
